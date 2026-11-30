@@ -1,0 +1,100 @@
+/* Tema warna — seluruh aplikasi ikut warna yang dipilih */
+body[data-theme="ungu"]{--bg:#7a2ee0;--bg2:#2c0a63;--card:rgba(255,255,255,.08);--line:rgba(220,194,255,.35);--soft:#dcc2ff}
+body[data-theme="biru"]{--bg:#1f5fe0;--bg2:#08215f;--card:rgba(255,255,255,.08);--line:rgba(179,216,255,.35);--soft:#9fd0ff}
+:root{--gold:#f5b301;--gold2:#ffd54f;--ink:#ffffff;--dark:#2a1740}
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);background-color:var(--bg2);
+  color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.hidden{display:none!important}
+.screen{display:none;min-height:100%;min-height:100dvh;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.screen.active{display:flex;flex-direction:column}
+
+h1{margin:6px 0 0;font:900 clamp(30px,8.5vw,42px)/1.05 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--gold2);
+  text-align:center;text-shadow:0 3px 0 #b87900,0 6px 18px rgba(0,0,0,.35)}
+h2{margin:0 0 10px;font-size:17px;font-weight:700;color:var(--gold2);text-align:center}
+
+/* Skrin utama */
+.home-wrap{width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero{width:100%;border-radius:20px;overflow:hidden;background:#fff;border:3px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.4);line-height:0}
+.hero img{width:100%;height:auto;display:block}
+.sub{margin:0;text-align:center;font-size:15px;opacity:.92;line-height:1.45}
+.label{margin:12px 0 0;font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--soft)}
+.pills{display:flex;gap:12px;justify-content:center}
+.pill{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.pill .dot{width:20px;height:20px;border-radius:50%;border:2px solid #fff}
+.pill[aria-pressed="true"]{border-color:var(--gold2);background:rgba(255,213,79,.14)}
+.frames{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:16px;align-items:end;width:100%}
+.frame-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 10px 12px;border-radius:16px;cursor:pointer;
+  border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:16px}
+.frame-card img{width:100%;height:auto;border-radius:8px;background:repeating-conic-gradient(#d9d9e6 0 25%,#fff 0 50%) 0 0/14px 14px}
+.frame-card:hover,.frame-card:focus-visible{border-color:var(--gold2)}
+.tip{margin:0;font-size:14px;text-align:center;opacity:.9;max-width:460px}
+
+/* Butang */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;
+  border:1.5px solid var(--gold);background:rgba(0,0,0,.2);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--dark);border:0;font-size:17px;min-height:54px;padding:0 28px}
+.btn.small{min-height:40px;padding:0 14px;font-size:14px}
+.btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,.btn:focus-within{outline:3px solid #fff;outline-offset:2px}
+
+/* Skrin kamera */
+#camera{gap:10px;max-width:980px;margin:0 auto;width:100%}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stage-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.stage{position:relative;max-width:100%;max-height:100%;display:flex;justify-content:center;line-height:0}
+#preview{display:block;max-width:100%;max-height:calc(100dvh - 250px);width:auto;height:auto;border-radius:10px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.countdown{position:absolute;inset:0;display:grid;place-items:center;font:800 min(28vw,150px)/1 Georgia,serif;color:var(--gold2);
+  text-shadow:0 6px 30px rgba(0,0,0,.6);pointer-events:none}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease-out;border-radius:10px}
+.flash.on{opacity:.95;transition:none}
+.note{background:var(--card);border:1px solid rgba(226,184,79,.45);border-radius:12px;padding:10px 14px;font-size:14px;text-align:center;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;line-height:1.4}
+.zoom{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;margin:0 auto}
+.zoom label{font-weight:700;font-size:14px;color:var(--gold2)}
+.zoom-end{font-size:22px;font-weight:700;width:18px;text-align:center}
+#zoom{flex:1;accent-color:var(--gold);height:32px}
+.controls{display:flex;align-items:center;justify-content:center;gap:22px}
+.round-side{min-width:104px}
+.shutter{width:80px;height:80px;border-radius:50%;border:6px solid var(--gold2);background:radial-gradient(circle,#fff 56%,var(--gold) 57%);
+  cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);flex:none}
+.shutter:active{transform:scale(.94)}
+.shutter:disabled{opacity:.5}
+
+/* Skrin hasil */
+.result-wrap{width:100%;max-width:640px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+#resultImg{display:block;max-width:100%;max-height:calc(100dvh - 260px);width:auto;height:auto;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.45);
+  -webkit-touch-callout:default}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Status muat naik */
+.status{margin:0;font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;min-height:20px}
+.status.small{font-size:13px}
+.status:empty{display:none}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,#bbb);flex:none}
+.status[data-state="saving"]{--c:#ffd23f}
+.status[data-state="saved"]{--c:#4cd964}
+.status[data-state="waiting"]{--c:#ff9f1c}
+.status[data-state="off"]{--c:#bbb}
+
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#111;color:#fff;
+  padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center;z-index:9}
+.toast.on{opacity:.95}
+
+/* Desktop: kawalan di sebelah kanan pratonton */
+@media (min-width:900px) and (min-height:600px){
+  #camera{display:none}
+  #camera.active{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr) auto;column-gap:24px}
+  #camera .bar{grid-column:1/-1}
+  #camera .stage-wrap{grid-row:2/4}
+  #camera .zoom{grid-column:2;grid-row:2;align-self:end;flex-wrap:wrap}
+  #camera .controls{grid-column:2;grid-row:3;padding-bottom:10px}
+  #preview{max-height:calc(100dvh - 110px)}
+}
+@media (prefers-reduced-motion:reduce){.flash{transition:none}}

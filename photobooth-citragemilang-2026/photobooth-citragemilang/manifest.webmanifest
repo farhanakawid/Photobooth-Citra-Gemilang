@@ -1,0 +1,17 @@
+{
+  "name": "Virtual Photobooth Citra Gemilang 2026",
+  "short_name": "Photobooth CG",
+  "description": "Virtual Photobooth Majlis Anugerah Citra Gemilang Kokurikulum 2026, SK Pendidikan Khas Kota Kinabalu",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3b0d85",
+  "theme_color": "#6a22d0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
